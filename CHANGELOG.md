@@ -1,5 +1,29 @@
 # push-to-registry Changelog
 
+## v3.0.1
+
+### Bug Fixes
+- **Fix incomplete URL substring sanitization (CodeQL)**: Replace `image.includes("amazonaws.com")` with a dot/colon check on the first path segment to reliably detect fully-qualified registry hostnames for ECR and other registries. Adds unit tests for `getFullDockerImageName`. [#124](https://github.com/redhat-actions/push-to-registry/pull/124)
+
+### CI & Infrastructure
+- Add workflow to rebuild bundle on Dependabot PRs. [#128](https://github.com/redhat-actions/push-to-registry/pull/128)
+- Add workflow to auto-approve and auto-merge Dependabot PRs. [#146](https://github.com/redhat-actions/push-to-registry/pull/146)
+- Remove unnecessary `apt-get upgrade` from podman install step in CI. [#152](https://github.com/redhat-actions/push-to-registry/pull/152)
+- Update CODEOWNERS to use `@redhat-actions/maintainers`; remove repo-level `SECURITY.md` in favor of org default.
+- Change Dependabot schedule from weekly to monthly.
+
+### Dependency Updates
+- Bump `cross-spawn` from 7.0.6 to 7.1.2. [#160](https://github.com/redhat-actions/push-to-registry/pull/160)
+- Bump `undici` from 6.27.0 to 6.29.1. [#129](https://github.com/redhat-actions/push-to-registry/pull/129), [#153](https://github.com/redhat-actions/push-to-registry/pull/153)
+- Bump `js-yaml` from 5.4.1 to 5.5.0. [#139](https://github.com/redhat-actions/push-to-registry/pull/139)
+- Bump `eslint` from 10.8.0 to 10.16.0. [#132](https://github.com/redhat-actions/push-to-registry/pull/132), [#136](https://github.com/redhat-actions/push-to-registry/pull/136), [#140](https://github.com/redhat-actions/push-to-registry/pull/140), [#151](https://github.com/redhat-actions/push-to-registry/pull/151), [#158](https://github.com/redhat-actions/push-to-registry/pull/158)
+- Bump `typescript-eslint` from 8.65.0 to 8.74.0. [#130](https://github.com/redhat-actions/push-to-registry/pull/130), [#133](https://github.com/redhat-actions/push-to-registry/pull/133), [#138](https://github.com/redhat-actions/push-to-registry/pull/138), [#142](https://github.com/redhat-actions/push-to-registry/pull/142), [#144](https://github.com/redhat-actions/push-to-registry/pull/144), [#150](https://github.com/redhat-actions/push-to-registry/pull/150), [#156](https://github.com/redhat-actions/push-to-registry/pull/156), [#157](https://github.com/redhat-actions/push-to-registry/pull/157)
+- Bump `@types/node` from 26.1.1 to 26.6.11. [#126](https://github.com/redhat-actions/push-to-registry/pull/126), [#131](https://github.com/redhat-actions/push-to-registry/pull/131), [#137](https://github.com/redhat-actions/push-to-registry/pull/137), [#143](https://github.com/redhat-actions/push-to-registry/pull/143), [#145](https://github.com/redhat-actions/push-to-registry/pull/145), [#149](https://github.com/redhat-actions/push-to-registry/pull/149), [#154](https://github.com/redhat-actions/push-to-registry/pull/154), [#159](https://github.com/redhat-actions/push-to-registry/pull/159)
+- Bump `@redhat-actions/action-io-generator` from 1.5.0 to 1.6.0. [#141](https://github.com/redhat-actions/push-to-registry/pull/141)
+- Bump `redhat-actions/podman-login` from 1 to 2. [#127](https://github.com/redhat-actions/push-to-registry/pull/127)
+- Bump `@vercel/ncc` from 0.44.1 to 0.45.0. [#134](https://github.com/redhat-actions/push-to-registry/pull/134)
+- Bump the npm-and-yarn group with 2 updates. [#148](https://github.com/redhat-actions/push-to-registry/pull/148)
+
 ## v3.0.0
 
 ### Breaking Changes
